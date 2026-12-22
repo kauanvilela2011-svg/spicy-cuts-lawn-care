@@ -35,6 +35,7 @@ ffmpeg -y -loglevel error -i build/out/sky.png -i build/out/far.png \
 
 echo "== step 4: compositing ${T}s @ ${FPS}fps"
 PAN="2*PI*t/${T}"
+FRAMES=$((T * FPS))
 
 ffmpeg -y -loglevel error -stats \
   -loop 1 -framerate "$FPS" -t "$T" -i build/out/sky.png \
@@ -49,9 +50,9 @@ ffmpeg -y -loglevel error -stats \
 [s][f]overlay=0:0:format=auto[a0];\
 [a0][m]overlay=0:0:format=auto[a1];\
 [a1][n]overlay=0:0:format=auto[a2];\
-[a2]crop=w='trunc((${CW}-92*sin(${PAN}+0.9))/2)*2':h='trunc((${CH}-52*sin(${PAN}+0.9))/2)*2':x='(iw-ow)/2':y='(ih-oh)/2',\
+[a2]zoompan=z='1.008+0.008*sin(2*PI*on/${FRAMES}+0.9)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${CW}x${CH}:fps=${FPS},\
 scale=${OW}:${OH}:flags=lanczos+accurate_rnd+full_chroma_int,\
-eq=contrast=1.06:saturation=1.05:gamma=1.01,\
+eq=contrast=1.07:saturation=1.06:gamma=1.01,\
 vignette=angle=PI/4.6,\
 noise=alls=4:allf=t+u,\
 format=yuv420p[v]" \
