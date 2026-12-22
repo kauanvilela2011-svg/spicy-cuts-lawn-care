@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -15,37 +15,53 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  probe:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
-      - name: Enable GitHub Pages if it is not on yet
+      - name: Probe Pages API
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
           api="https://api.github.com/repos/${GITHUB_REPOSITORY}/pages"
-          code=$(curl -s -o /tmp/pages.json -w '%{http_code}' \
-            -H "Authorization: Bearer ${GH_TOKEN}" \
-            -H 'Accept: application/vnd.github+json' "${api}")
-          echo "GET /pages -> ${code}"
-          if [ "${code}" = "404" ]; then
-            curl -sS -X POST \
+          {
+            echo "== runner"
+            uname -a
+            echo "== ffmpeg"; ffmpeg -version 2>&1 | head -1
+            echo "== rsvg"; (rsvg-convert --version 2>&1 | head -1) || echo "rsvg-convert MISSING"
+            echo "== python"; python3 --version
+            echo "== GET /pages"
+            curl -sS -w "\nHTTP %{http_code}\n" \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H 'Accept: application/vnd.github+json' "${api}"
+            echo "== POST /pages"
+            curl -sS -w "\nHTTP %{http_code}\n" -X POST \
               -H "Authorization: Bearer ${GH_TOKEN}" \
               -H 'Accept: application/vnd.github+json' \
-              -d '{"build_type":"workflow"}' "${api}" | tee /tmp/create.json
-            echo
-          else
-            cat /tmp/pages.json
-          fi
+              -d '{"build_type":"workflow"}' "${api}"
+            echo "== POST /pages (branch source)"
+            curl -sS -w "\nHTTP %{http_code}\n" -X POST \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H 'Accept: application/vnd.github+json' \
+              -d '{"source":{"branch":"main","path":"/"}}' "${api}"
+            echo "== PUT /pages"
+            curl -sS -w "\nHTTP %{http_code}\n" -X PUT \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H 'Accept: application/vnd.github+json' \
+              -d '{"build_type":"workflow"}' "${api}"
+            echo "== GET /pages (after)"
+            curl -sS -w "\nHTTP %{http_code}\n" \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H 'Accept: application/vnd.github+json' "${api}"
+          } > _diag.txt 2>&1
+          cat _diag.txt
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Commit diagnostics
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: diagnostics" || true
+          git push || true
