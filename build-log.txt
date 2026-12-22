@@ -1,0 +1,27 @@
+== step 1: drawing the plates
+wrote /home/runner/work/spicy-cuts-lawn-care/spicy-cuts-lawn-care/build/out/sky.svg (3 KB)
+wrote /home/runner/work/spicy-cuts-lawn-care/spicy-cuts-lawn-care/build/out/far.svg (51 KB)
+wrote /home/runner/work/spicy-cuts-lawn-care/spicy-cuts-lawn-care/build/out/mid.svg (13 KB)
+wrote /home/runner/work/spicy-cuts-lawn-care/spicy-cuts-lawn-care/build/out/near.svg (63 KB)
+total 136
+-rw-r--r-- 1 runner runner 52841 Dec 22 05:48 far.svg
+-rw-r--r-- 1 runner runner 13729 Dec 22 05:48 mid.svg
+-rw-r--r-- 1 runner runner 65299 Dec 22 05:48 near.svg
+-rw-r--r-- 1 runner runner  3725 Dec 22 05:48 sky.svg
+== step 2: rasterising
+   sky.png ok
+   far.png ok
+   mid.png ok
+   near.png ok
+== step 3: small previews, for review
+== step 4: compositing 16s @ 30fps
+[Parsed_crop_11 @ 0x7fd964009080] Error when evaluating the expression 'trunc((1440-52*sin(2*PI*t/16+0.9))/2)*2'
+[Parsed_crop_11 @ 0x7fd964009080] Failed to configure input pad on Parsed_crop_11
+[fc#0 @ 0x563f773e5300] Error reinitializing filters!
+[fc#0 @ 0x563f773e5300] Task finished with error code: -22 (Invalid argument)
+[fc#0 @ 0x563f773e5300] Terminating thread with return code -22 (Invalid argument)
+[vost#0:0/libx264 @ 0x563f78fe2840] [enc:libx264 @ 0x563f774c4940] Could not open encoder before EOF
+[vost#0:0/libx264 @ 0x563f78fe2840] Task finished with error code: -22 (Invalid argument)
+[vost#0:0/libx264 @ 0x563f78fe2840] Terminating thread with return code -22 (Invalid argument)
+[out#0/mp4 @ 0x563f773e7fc0] Nothing was written into output file, because at least one of its streams received no packets.
+frame=    0 fps=0.0 q=0.0 Lsize=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.45    
