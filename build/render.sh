@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Renders the hero film: four parallax plates composited with an optically
 # smooth camera drift, then a supersampled 1080p master.
+# Plates are drawn at 3200x1800 and filmed through a 2560x1440 window; the
+# master is encoded at 1920x1080, so the result is downsampled, never blown up.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
