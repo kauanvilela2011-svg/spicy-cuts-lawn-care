@@ -4,8 +4,10 @@ on:
   push:
     branches: [main]
     paths:
-      - "build/**"
+      - "build/make-scene.py"
+      - "build/render.sh"
       - "assets/favicon.svg"
+      - "assets/touch.svg"
       - "assets/fonts/**"
       - "og.html"
   workflow_dispatch:
@@ -33,10 +35,11 @@ jobs:
         run: bash build/render.sh 2>&1 | tee build-log.txt
 
       - name: Icons and share card
+        if: always()
         run: |
           set -x
           rsvg-convert -w 180 -h 180 -o assets/favicon.png assets/favicon.svg
-          rsvg-convert -w 180 -h 180 -o assets/apple-touch-icon.png assets/favicon.svg
+          rsvg-convert -w 180 -h 180 -o assets/apple-touch-icon.png assets/touch.svg
           chrome=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
           "$chrome" --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
             --force-device-scale-factor=1 --window-size=1200,630 \

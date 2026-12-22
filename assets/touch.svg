@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" fill="#0A1D15"/>
+  <g transform="translate(8 8)">
+    <clipPath id="touch-clip"><circle cx="24" cy="24" r="19.2"/></clipPath>
+    <circle cx="24" cy="24" r="19.2" fill="#E8B24E"/>
+    <g clip-path="url(#touch-clip)">
+      <path d="M2.4 30.6 45.6 27.9v4.4L2.4 35z" fill="#0A1D15"/>
+      <path d="M2.4 36.4 45.6 33.6v6.1L2.4 42.9z" fill="#143726"/>
+      <path d="M2.4 43.7 45.6 40.9v9.6H2.4z" fill="#0A1D15"/>
+      <g fill="#0A1D15">
+        <path d="M15.6 31.2c-.5-4.6.2-7.8 1.7-10.6-.5 3.6-.2 7.2.5 10.6z"/>
+        <path d="M21.4 30.9c-.9-6.6.2-11.2 2.6-15-.9 5-.6 10.2.4 15z"/>
+        <path d="M27.6 30.7c-.4-4.1.2-7 1.5-9.5-.4 3.2-.2 6.4.4 9.5z"/>
+      </g>
+    </g>
+  </g>
+</svg>

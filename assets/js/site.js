@@ -16,14 +16,29 @@
       if (p && typeof p.catch === 'function') p.catch(function () {});
     };
 
+    var begin = function () {
+      /* small screens get the 720p cut, which is a third of the bytes */
+      var source = video.querySelector('source');
+      if (source && window.innerWidth < 760) source.src = 'assets/media/hero-720.mp4';
+      video.preload = 'auto';
+      video.load();
+      start();
+    };
+
     video.addEventListener('canplay', function () {
       video.classList.add('is-ready');
       start();
     }, { once: true });
 
-    video.preload = 'auto';
-    video.load();
-    start();
+    /* The poster is the largest thing on screen, so the film waits for the page
+       to settle before it starts pulling bytes. */
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(begin, { timeout: 3000 });
+    } else {
+      window.addEventListener('load', function () {
+        setTimeout(begin, 300);
+      }, { once: true });
+    }
 
     /* stop decoding once the hero is off screen — nobody is watching it */
     if ('IntersectionObserver' in window) {
