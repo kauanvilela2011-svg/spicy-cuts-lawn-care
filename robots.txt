@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://spicy-cuts-lawn-care.freemilk.app/sitemap.xml
+Sitemap: https://spicy-cuts-lawn-care-rpms.freemilk.app/sitemap.xml

@@ -12,20 +12,28 @@ CH=1440
 OW=1920         # delivered frame
 OH=1080
 
-mkdir -p build/out assets/media
+mkdir -p build/out assets/media build/preview
 
-echo "→ drawing the plates"
+echo "== step 1: drawing the plates"
 python3 build/make-scene.py
+ls -l build/out
 
-echo "→ rasterising"
+echo "== step 2: rasterising"
 for layer in sky far mid near; do
   rsvg-convert -w 3200 -h 1800 -o "build/out/${layer}.png" "build/out/${layer}.svg"
+  echo "   ${layer}.png ok"
 done
 
-echo "→ compositing ${T}s @ ${FPS}fps"
-# Every displacement is a full-period sine, so frame 0 and the frame after the
-# last one are identical: the loop is seamless by construction rather than by
-# crossfading. Amplitudes rise per layer to fake real camera parallax.
+echo "== step 3: small previews, for review"
+for layer in sky far mid near; do
+  ffmpeg -y -loglevel error -i "build/out/${layer}.png" -vf scale=760:-1 -q:v 4 "build/preview/${layer}.jpg"
+done
+ffmpeg -y -loglevel error -i build/out/sky.png -i build/out/far.png \
+  -i build/out/mid.png -i build/out/near.png \
+  -filter_complex "[0:v][1:v]overlay=0:0[a];[a][2:v]overlay=0:0[b];[b][3:v]overlay=0:0,scale=760:-1" \
+  -frames:v 1 -q:v 4 build/preview/flat.jpg
+
+echo "== step 4: compositing ${T}s @ ${FPS}fps"
 PAN="2*PI*t/${T}"
 
 ffmpeg -y -loglevel error -stats \
@@ -52,7 +60,7 @@ format=yuv420p[v]" \
   -pix_fmt yuv420p -movflags +faststart -an \
   assets/media/hero.mp4
 
-echo "→ poster + light variant"
+echo "== step 5: poster + light variant"
 ffmpeg -y -loglevel error -i assets/media/hero.mp4 -frames:v 1 -q:v 4 \
   assets/media/hero-poster.jpg
 ffmpeg -y -loglevel error -i assets/media/hero.mp4 \
@@ -61,3 +69,4 @@ ffmpeg -y -loglevel error -i assets/media/hero.mp4 \
   -movflags +faststart -an assets/media/hero-720.mp4
 
 ls -lh assets/media/
+echo "== done"

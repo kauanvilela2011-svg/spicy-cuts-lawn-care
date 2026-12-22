@@ -41,20 +41,28 @@
 
   /* -------------------------------------------------------------- reveal --- */
 
-  var revealables = document.querySelectorAll('[data-reveal]');
+  var revealables = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
 
-  if (!('IntersectionObserver' in window) || reduced) {
-    for (var i = 0; i < revealables.length; i++) revealables[i].classList.add('is-in');
-  } else {
+  /* Anything already on screen is shown straight away, so the first paint is
+     complete even if the observer is throttled or never runs at all. */
+  revealables.forEach(function (el) {
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.94) el.classList.add('is-in');
+  });
+
+  if ('IntersectionObserver' in window && !reduced) {
     var revealer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-in');
         revealer.unobserve(entry.target);
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
 
-    for (var j = 0; j < revealables.length; j++) revealer.observe(revealables[j]);
+    revealables.forEach(function (el) {
+      if (!el.classList.contains('is-in')) revealer.observe(el);
+    });
+  } else {
+    revealables.forEach(function (el) { el.classList.add('is-in'); });
   }
 
   /* ------------------------------------------------------------ parallax --- */
