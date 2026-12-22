@@ -112,9 +112,9 @@ def grass_edge(rng, root_y, tip_low, tip_high, pitch):
     pts = []
     x = -80.0
     while x < W + 80:
-        lean = rng.uniform(-26, 26)
+        lean = rng.uniform(-24, 24)
         tip = rng.uniform(tip_low, tip_high)
-        w = rng.uniform(0.42, 0.62)
+        w = rng.uniform(0.62, 0.96)
         pts.append((x, root_y))
         pts.append((x + lean * 0.35 + pitch * w * 0.5, tip + (root_y - tip) * 0.42))
         pts.append((x + lean, tip))
@@ -287,16 +287,16 @@ def near_layer():
 
     # soft mass behind, so the sharp edge has something to sit on
     parts.append(
-        f'<path d="{grass_edge(rng, H, 1180, 1330, 26)}" fill="#0B2416" opacity="0.62" filter="url(#dof)"/>'
+        f'<path d="{grass_edge(rng, H, 1290, 1420, 22)}" fill="#0B2416" opacity="0.62" filter="url(#dof)"/>'
     )
 
-    # the main mass
-    edge = grass_edge(rng, H, 1215, 1405, 19)
+    # the main mass — a low, dense fringe along the bottom of the frame
+    edge = grass_edge(rng, H, 1330, 1476, 11)
     parts.append(f'<path d="{edge}" fill="{SIL}"/>')
-    # the tips catching the low sun
+    # just a breath of warm light on the tips
     parts.append(
-        f'<path d="{edge}" fill="none" stroke="#F3D49C" stroke-width="2.6" '
-        f'stroke-linejoin="round" opacity="0.22"/>'
+        f'<path d="{edge}" fill="none" stroke="#F3D49C" stroke-width="1.6" '
+        f'stroke-linejoin="round" opacity="0.07"/>'
     )
 
     # a handful of tall reeds breaking the line
