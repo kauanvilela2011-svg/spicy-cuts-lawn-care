@@ -13,6 +13,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: media
+  cancel-in-progress: false
+
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -26,11 +30,9 @@ jobs:
           ffmpeg -version | head -1
 
       - name: Render the hero film
-        continue-on-error: true
         run: bash build/render.sh 2>&1 | tee build-log.txt
 
       - name: Icons and share card
-        continue-on-error: true
         run: |
           set -x
           rsvg-convert -w 180 -h 180 -o assets/favicon.png assets/favicon.svg
@@ -42,15 +44,24 @@ jobs:
             "file://$PWD/og.html"
           ffmpeg -y -loglevel error -i assets/og-image.png -q:v 6 assets/og-image.jpg
 
-      - name: Commit generated media and the build log
-        if: always()
+      - name: Commit generated media
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A assets build/preview build-log.txt 2>/dev/null || git add -A assets build-log.txt
+          git add -A assets build/preview build-log.txt
           if git diff --cached --quiet; then
             echo "nothing new"
-          else
-            git commit -m "chore: rebuild generated media"
-            git push
+            exit 0
           fi
+          git commit -m "chore: rebuild generated media"
+          # the branch may have moved while the film was rendering
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then
+              echo "pushed on attempt ${attempt}"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "could not push the generated media"
+          exit 1
