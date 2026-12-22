@@ -3,11 +3,11 @@ name: Render hero film
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "assets/media/**"
-      - "assets/og-image.png"
-      - "build/preview/**"
-      - "build-log.txt"
+    paths:
+      - "build/**"
+      - "assets/favicon.svg"
+      - "assets/fonts/**"
+      - "og.html"
   workflow_dispatch:
 
 permissions:
