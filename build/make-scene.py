@@ -56,21 +56,42 @@ def ribbon(p0, p1, p2, p3, root, tip=0.0, curve=1.0, steps=14):
 # ------------------------------------------------------------------- shapes ---
 
 def palm(x, base_y, height, lean, rng):
-    """Sabal palm as a silhouette: one tapering trunk, nine broad heavy fronds."""
+    """Sabal palm as a silhouette: a slim leaning trunk under a spray of fronds.
+
+    The crown is deliberately sparse and irregular — a regular fan of long equal
+    fronds reads as an umbrella, which is the one thing a palm must never do.
+    """
     out = []
     top = (x + lean, base_y - height)
-    out.append(
-        f'<path d="{ribbon((x, base_y), (x + lean * 0.26, base_y - height * 0.34), (x + lean * 0.72, base_y - height * 0.70), top, 16 + height * 0.030, tip=9 + height * 0.010, curve=0.22, steps=10)}"/>'
+    trunk = ribbon(
+        (x, base_y),
+        (x + lean * 0.24, base_y - height * 0.36),
+        (x + lean * 0.70, base_y - height * 0.72),
+        top,
+        13 + height * 0.026,
+        tip=8 + height * 0.010,
+        curve=0.22,
+        steps=12,
     )
-    out.append(f'<ellipse cx="{top[0]:.0f}" cy="{top[1] + 10:.0f}" rx="{22 + height * 0.014:.0f}" ry="{16 + height * 0.010:.0f}"/>')
+    out.append(f'<path d="{trunk}"/>')
+    out.append(
+        f'<ellipse cx="{top[0]:.0f}" cy="{top[1] + (10 + height * 0.012):.0f}" '
+        f'rx="{14 + height * 0.012:.0f}" ry="{11 + height * 0.009:.0f}"/>'
+    )
 
-    n = 9
+    n = rng.choice([10, 11, 12])
+    base_rot = rng.uniform(-0.30, 0.30)
     for i in range(n):
-        a = -math.pi + (i / (n - 1)) * math.pi
-        a += rng.uniform(-0.07, 0.07)
-        length = height * (0.50 + 0.16 * abs(math.cos(a))) * rng.uniform(0.95, 1.05)
-        droop = height * (0.18 + 0.22 * abs(math.cos(a))) * rng.uniform(0.9, 1.1)
-        out.append(f'<path d="{ribbon((top[0], top[1]), (top[0] + math.cos(a) * length * 0.32, top[1] + math.sin(a) * length * 0.32 - droop * 0.3), (top[0] + math.cos(a) * length * 0.74, top[1] + math.sin(a) * length * 0.60 + droop * 0.45), (top[0] + math.cos(a) * length, top[1] + math.sin(a) * length + droop), height * 0.135, tip=0.0, curve=0.5, steps=14)}"/>')
+        spread = (i / (n - 1)) - 0.5                 # -0.5 .. 0.5
+        a = -math.pi / 2 + spread * math.pi * 0.92 + base_rot
+        a += rng.uniform(-0.10, 0.10)
+        up = math.sin(a)                             # -1 (down) .. 1 (up)
+        length = height * (0.30 + 0.20 * max(0.0, up)) * rng.uniform(0.82, 1.18)
+        droop = height * (0.10 + 0.26 * abs(math.cos(a))) * rng.uniform(0.85, 1.2)
+        width = height * rng.uniform(0.050, 0.075)
+        out.append(
+            f'<path d="{ribbon((top[0], top[1]), (top[0] + math.cos(a) * length * 0.30, top[1] + math.sin(a) * length * 0.34 - droop * 0.22), (top[0] + math.cos(a) * length * 0.72, top[1] + math.sin(a) * length * 0.66 + droop * 0.46), (top[0] + math.cos(a) * length, top[1] + math.sin(a) * length + droop), width, tip=0.0, curve=0.55, steps=14)}"/>'
+        )
     return out
 
 
@@ -215,7 +236,7 @@ def mid_layer():
         p2 = (vpx + R * math.cos(a2), HORIZON + R * math.sin(a2))
         stripes.append(
             f'<path d="M{vpx},{HORIZON} L{p1[0]:.0f},{p1[1]:.0f} L{p2[0]:.0f},{p2[1]:.0f} Z" '
-            f'fill="{"#8FD08A" if i % 2 else "#04120B"}" opacity="{0.055 if i % 2 else 0.085}"/>'
+            f'fill="{"#8FD08A" if i % 2 else "#04120B"}" opacity="{0.085 if i % 2 else 0.11}"/>'
         )
     parts.append(f'<g clip-path="url(#plane)">{"".join(stripes)}</g>')
     parts.append(
@@ -270,7 +291,13 @@ def near_layer():
     )
 
     # the main mass
-    parts.append(f'<path d="{grass_edge(rng, H, 1280, 1460, 21)}" fill="{SIL}"/>')
+    edge = grass_edge(rng, H, 1215, 1405, 19)
+    parts.append(f'<path d="{edge}" fill="{SIL}"/>')
+    # the tips catching the low sun
+    parts.append(
+        f'<path d="{edge}" fill="none" stroke="#F3D49C" stroke-width="2.6" '
+        f'stroke-linejoin="round" opacity="0.22"/>'
+    )
 
     # a handful of tall reeds breaking the line
     reeds = []
