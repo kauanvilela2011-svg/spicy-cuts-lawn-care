@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" aria-hidden="true">
+  <defs>
+    <radialGradient id="g-warm" cx="660" cy="140" r="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF1CE" stop-opacity=".5"/>
+      <stop offset=".42" stop-color="#FFDFA8" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#FFD79C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-mote" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFF6DE" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#FFEBC4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#g-warm)"/>
+  <g>
+    <circle cx="212" cy="286" r="9" fill="url(#g-mote)"/>
+    <circle cx="312" cy="392" r="5.5" fill="url(#g-mote)"/>
+    <circle cx="470" cy="252" r="7" fill="url(#g-mote)"/>
+    <circle cx="586" cy="452" r="11" fill="url(#g-mote)"/>
+    <circle cx="132" cy="512" r="6" fill="url(#g-mote)"/>
+    <circle cx="392" cy="566" r="4.5" fill="url(#g-mote)"/>
+    <circle cx="700" cy="330" r="8" fill="url(#g-mote)"/>
+    <circle cx="262" cy="640" r="5" fill="url(#g-mote)"/>
+    <circle cx="520" cy="612" r="7.5" fill="url(#g-mote)"/>
+  </g>
+</svg>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spicy Cuts Lawn Care — share card</title>
+<style>
+  @font-face{
+    font-family:'Bricolage';src:url('assets/fonts/bricolage-grotesque.woff2') format('woff2');
+    font-weight:200 800;font-style:normal;font-display:block;
+  }
+  @font-face{
+    font-family:'Instrument Sans';src:url('assets/fonts/instrument-sans.woff2') format('woff2');
+    font-weight:400 700;font-style:normal;font-display:block;
+  }
+  @font-face{
+    font-family:'Instrument Serif';src:url('assets/fonts/instrument-serif-italic.woff2') format('woff2');
+    font-weight:400;font-style:italic;font-display:block;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1200px;height:630px}
+  body{
+    position:relative;overflow:hidden;background:#0A1D15;color:#FAF6ED;
+    font-family:'Instrument Sans',sans-serif;
+  }
+  .plate{
+    position:absolute;inset:0;
+    background:url('assets/media/hero-poster.jpg') center 42% / cover no-repeat;
+  }
+  .veil{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(100deg,rgba(8,22,16,.96) 0%,rgba(8,22,16,.9) 42%,rgba(8,22,16,.5) 72%,rgba(8,22,16,.72) 100%),
+      radial-gradient(80% 100% at 0% 100%,rgba(6,18,13,.85),transparent 60%);
+  }
+  .inner{position:absolute;inset:0;padding:62px 68px;display:flex;flex-direction:column;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:18px}
+  .mark{width:62px;height:62px}
+  .bname{font-family:'Bricolage';font-weight:640;font-size:34px;letter-spacing:-.03em;line-height:1}
+  .bsub{font-size:13px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:rgba(250,246,237,.62);margin-top:7px}
+  h1{
+    font-family:'Bricolage';font-weight:600;font-size:76px;line-height:.94;
+    letter-spacing:-.045em;max-width:16ch;
+  }
+  h1 em{font-family:'Instrument Serif';font-style:italic;font-weight:400;color:#E8B24E;letter-spacing:-.01em}
+  .foot{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+  .where{font-size:17px;letter-spacing:.02em;color:rgba(250,246,237,.72)}
+  .where b{display:block;color:#FAF6ED;font-weight:600;font-size:19px;margin-bottom:5px}
+  .phone{
+    display:inline-flex;align-items:center;gap:12px;
+    background:#E8B24E;color:#0A1D15;border-radius:999px;
+    padding:17px 30px;font-weight:600;font-size:26px;letter-spacing:-.02em;
+  }
+  .stars{display:flex;gap:4px;margin-bottom:10px}
+  .stars svg{width:19px;height:19px;color:#E8B24E}
+  .rate{display:flex;align-items:center;gap:10px;font-size:15px;color:rgba(250,246,237,.66)}
+  .rate b{color:#FAF6ED;font-weight:600}
+</style>
+</head>
+<body>
+<div class="plate"></div>
+<div class="veil"></div>
+<div class="inner">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 48 48">
+      <clipPath id="ogClip"><circle cx="24" cy="24" r="19.2"/></clipPath>
+      <circle cx="24" cy="24" r="19.2" fill="#E8B24E"/>
+      <g clip-path="url(#ogClip)">
+        <path d="M2.4 30.6 45.6 27.9v4.4L2.4 35z" fill="#0A1D15"/>
+        <path d="M2.4 36.4 45.6 33.6v6.1L2.4 42.9z" fill="#143726"/>
+        <path d="M2.4 43.7 45.6 40.9v9.6H2.4z" fill="#0A1D15"/>
+        <g fill="#0A1D15">
+          <path d="M15.6 31.2c-.5-4.6.2-7.8 1.7-10.6-.5 3.6-.2 7.2.5 10.6z"/>
+          <path d="M21.4 30.9c-.9-6.6.2-11.2 2.6-15-.9 5-.6 10.2.4 15z"/>
+          <path d="M27.6 30.7c-.4-4.1.2-7 1.5-9.5-.4 3.2-.2 6.4.4 9.5z"/>
+        </g>
+      </g>
+    </svg>
+    <div>
+      <div class="bname">Spicy Cuts</div>
+      <div class="bsub">Lawn Care</div>
+    </div>
+  </div>
+
+  <h1>Lawns that make the neighbors <em>look twice.</em></h1>
+
+  <div class="foot">
+    <div>
+      <div class="stars">
+        <svg viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.6l2.47 5.3 5.53.67-4.06 3.9 1.06 5.63L10 14.4l-5 2.7 1.06-5.63L2 7.57l5.53-.67z"/></svg>
+        <svg viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.6l2.47 5.3 5.53.67-4.06 3.9 1.06 5.63L10 14.4l-5 2.7 1.06-5.63L2 7.57l5.53-.67z"/></svg>
+        <svg viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.6l2.47 5.3 5.53.67-4.06 3.9 1.06 5.63L10 14.4l-5 2.7 1.06-5.63L2 7.57l5.53-.67z"/></svg>
+        <svg viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.6l2.47 5.3 5.53.67-4.06 3.9 1.06 5.63L10 14.4l-5 2.7 1.06-5.63L2 7.57l5.53-.67z"/></svg>
+        <svg viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.6l2.47 5.3 5.53.67-4.06 3.9 1.06 5.63L10 14.4l-5 2.7 1.06-5.63L2 7.57l5.53-.67z"/></svg>
+      </div>
+      <div class="rate"><b>4.9</b> · 136 Google reviews</div>
+      <div class="where" style="margin-top:14px"><b>Cape Coral, Florida</b>Hablamos Español</div>
+    </div>
+    <div class="phone">(786) 631-8014</div>
+  </div>
+</div>
+</body>
+</html>

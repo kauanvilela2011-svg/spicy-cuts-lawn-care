@@ -1,0 +1,15 @@
+{
+  "name": "Spicy Cuts Lawn Care",
+  "short_name": "Spicy Cuts",
+  "description": "Lawn care and landscaping in Cape Coral, Florida.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0A1D15",
+  "theme_color": "#0A1D15",
+  "icons": [
+    { "src": "assets/favicon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

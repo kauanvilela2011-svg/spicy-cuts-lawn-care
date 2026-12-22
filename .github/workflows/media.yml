@@ -1,0 +1,55 @@
+name: Render hero film
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "assets/media/**"
+      - "assets/og-image.png"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg librsvg2-bin
+          ffmpeg -version | head -1
+
+      - name: Render the hero film
+        run: bash build/render.sh
+
+      - name: Rasterise the icons
+        run: |
+          rsvg-convert -w 180 -h 180 -o assets/favicon.png assets/favicon.svg
+          rsvg-convert -w 180 -h 180 -o assets/apple-touch-icon.png assets/favicon.svg
+          rsvg-convert -w 32 -h 32 -o /tmp/fav32.png assets/favicon.svg
+          ls -lh assets/*.png
+
+      - name: Render the share card
+        run: |
+          chrome=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
+          "$chrome" --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
+            --force-device-scale-factor=1 --window-size=1200,630 \
+            --screenshot="$PWD/assets/og-image.png" \
+            "file://$PWD/og.html"
+          ffmpeg -y -loglevel error -i assets/og-image.png -q:v 6 assets/og-image.jpg
+
+      - name: Commit generated media
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets
+          if git diff --cached --quiet; then
+            echo "media unchanged"
+          else
+            git commit -m "chore: rebuild generated media"
+            git push
+          fi
